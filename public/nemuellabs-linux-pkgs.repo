@@ -1,0 +1,7 @@
+[nemuellabs-linux-pkgs]
+name=Nemuel Labs Linux Packages
+baseurl=https://linux-pkgs.nemuellabs.com/rpm
+enabled=1
+repo_gpgcheck=1
+gpgcheck=1
+gpgkey=https://linux-pkgs.nemuellabs.com/KEY.gpg

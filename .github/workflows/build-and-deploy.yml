@@ -1,0 +1,69 @@
+name: Build and Deploy Linux Pkgs Repo
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-linux-pkgs
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Create virtual environment and install dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Verify GPG and import signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          command -v gpg
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          gpg --list-secret-keys --keyid-format LONG
+
+      - name: Build APT and DNF repository metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .venv/bin/python scripts/build_repo.py
+
+      - name: Verify generated metadata and public key
+        run: |
+          test -f public/KEY.gpg
+          test -f public/_redirects
+          test -f public/apt/dists/stable/Release
+          test -f public/apt/dists/stable/Release.gpg
+          test -f public/apt/dists/stable/InRelease
+          test -f public/rpm/repodata/repomd.xml
+          test -f public/rpm/repodata/repomd.xml.asc
+      
+      - name: Copy packages manifest to public
+        run: cp packages/packages.json public/packages.json
+
+      - name: Deploy public directory to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=nemuellabs-linux-pkgs --branch=main

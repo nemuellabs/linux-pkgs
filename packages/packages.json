@@ -1,0 +1,187 @@
+{
+  "apt": {
+    "origin": "Nemuel Labs",
+    "label": "Nemuel Labs Linux Packages",
+    "suite": "stable",
+    "codename": "stable",
+    "components": ["main"],
+    "architectures": ["amd64", "arm64"]
+  },
+  "packages": [
+    {
+      "name": "freetube",
+      "repo": "FreeTubeApp/FreeTube",
+      "allow_prerelease": true
+    },
+    {
+      "name": "freeshow",
+      "repo": "ChurchApps/FreeShow",
+      "allow_prerelease": false
+    },
+    {
+      "name": "rustdesk",
+      "repo": "rustdesk/rustdesk",
+      "allow_prerelease": false
+    },
+    {
+      "name": "localsend",
+      "repo": "localsend/localsend",
+      "allow_prerelease": false
+    },
+    {
+      "name": "bruno",
+      "repo": "usebruno/bruno",
+      "allow_prerelease": false
+    },
+    {
+      "name": "sniffnet",
+      "repo": "GyulyVGC/sniffnet",
+      "allow_prerelease": false
+    },
+    {
+      "name": "misterdownloadmanager",
+      "repo": "anefzaoui/misterdownloadmanager",
+      "allow_prerelease": false
+    },
+    {
+      "name": "vesktop",
+      "repo": "Vencord/Vesktop",
+      "allow_prerelease": false
+    },
+    {
+      "name": "lightcraft",
+      "repo": "storytold/lightcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "effectcraft",
+      "repo": "storytold/effectcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "photocraft",
+      "repo": "storytold/photocraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "vectorcraft",
+      "repo": "storytold/vectorcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "filmcraft",
+      "repo": "storytold/filmcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "artcraft",
+      "repo": "storytold/artcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "wordcraft",
+      "repo": "storytold/wordcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "gridcraft",
+      "repo": "storytold/gridcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "deckcraft",
+      "repo": "storytold/deckcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "pdfcraft",
+      "repo": "storytold/pdfcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "soundcraft",
+      "repo": "storytold/soundcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "cadcraft",
+      "repo": "storytold/cadcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "texturecraft",
+      "repo": "storytold/texturecraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "anicraft",
+      "repo": "storytold/anicraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "materialcraft",
+      "repo": "storytold/materialcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "figcraft",
+      "repo": "storytold/figcraft",
+      "allow_prerelease": false
+    },
+    {
+      "name": "helix",
+      "repo": "helix-editor/helix",
+      "allow_prerelease": false
+    },
+    {
+      "name": "handy",
+      "repo": "cjpais/Handy",
+      "allow_prerelease": false
+    },
+    {
+      "name": "hurl",
+      "repo": "Orange-OpenSource/hurl",
+      "allow_prerelease": false
+    },
+    {
+      "name": "hexyl",
+      "repo": "sharkdp/hexyl",
+      "allow_prerelease": false
+    },
+    {
+      "name": "rust-anything",
+      "repo": "erkamyaman/rust-anything",
+      "allow_prerelease": false
+    },
+    {
+      "name": "rscode",
+      "repo": "rokartur/rscode",
+      "allow_prerelease": false
+    },
+    {
+      "name": "easytier",
+      "repo": "EasyTier/EasyTier",
+      "allow_prerelease": false
+    },
+    {
+      "name": "openidea",
+      "repo": "l0ng-ai/openidea",
+      "allow_prerelease": false
+    },
+    {
+      "name": "zapfast",
+      "repo": "crmne/zapfast",
+      "allow_prerelease": false
+    },
+    {
+      "name": "spotifast",
+      "repo": "crmne/spotifast",
+      "allow_prerelease": false
+    },
+    {
+      "name": "concat",
+      "repo": "jub0t/Concat",
+      "allow_prerelease": false
+    }
+  ]
+}

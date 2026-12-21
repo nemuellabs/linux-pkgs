@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>linux-pkgs — Nemuel Labs Linux Packages Repository</title>
+  <meta
+    name="description"
+    content="Automated, GPG-signed repository for Linux applications (.deb and .rpm) published on GitHub Releases, hosted by Nemuel Labs."
+  />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182134;
+      --border: #25314d;
+      --text: #e6edf7;
+      --muted: #9aa7bd;
+      --accent: #4ea8de;
+      --accent-soft: rgba(78, 168, 222, 0.14);
+      --ok: #38b279;
+      --code-bg: #080b11;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .code-block {
+      position: relative;
+      margin: 0.5rem 0 0;
+    }
+
+    .code-block pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 4.5rem 0.85rem 1rem;
+      overflow-x: auto;
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .copy-btn.copied {
+      color: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    a.eyebrow:hover {
+      text-decoration: none;
+      background: rgba(78, 168, 222, 0.22);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .title-row h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      line-height: 1.2;
+    }
+
+    .github-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .github-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .card p {
+      margin: 0 0 0.65rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .install-hints {
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 0.55rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .pkg-count {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .pkg-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .pkg-repo {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a
+        class="eyebrow"
+        href="https://nemuellabs.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Nemuel Labs</a>
+      <div class="title-row">
+        <h1>linux-pkgs</h1>
+        <a
+          class="github-link"
+          href="https://github.com/nemuellabs/linux-pkgs"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View linux-pkgs on GitHub"
+          title="View linux-pkgs on GitHub"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+            />
+          </svg>
+        </a>
+      </div>
+      <p class="lead">
+        An automated, GPG-signed package repository for Linux applications 
+        (<code>.deb</code> and <code>.rpm</code>) whose releases are published on GitHub Releases.
+      </p>
+    </header>
+
+    <section id="setup">
+      <h2>Quick Setup</h2>
+      <div class="card">
+        <p>
+          Fetch and run the setup script to automatically detect your package manager 
+          (<code>apt</code>, <code>dnf</code>, <code>yum</code>, <code>microdnf</code>, or
+          <code>zypper</code>), import <code>KEY.gpg</code>, configure the repository, and refresh metadata:
+        </p>
+        <div class="code-block">
+          <button class="copy-btn" type="button" aria-label="Copy setup command">Copy</button>
+          <pre><code>curl -fsSL https://linux-pkgs.nemuellabs.com/setup.sh | sudo sh</code></pre>
+        </div>
+        <p class="install-hints">
+          You can then install packages as usual using your available package manager.
+        </p>
+      </div>
+    </section>
+
+    <section id="packages">
+      <h2>Available Packages</h2>
+      <div class="toolbar">
+        <input
+          id="pkg-search"
+          class="search-input"
+          type="search"
+          placeholder="Filter packages or GitHub repos..."
+          aria-label="Filter packages"
+        />
+        <span id="pkg-count" class="pkg-count">Loading packages...</span>
+      </div>
+      <div id="pkg-grid" class="pkg-grid"></div>
+    </section>
+
+    <footer>
+      <div>
+        &copy; Nemuel Labs
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const gridEl = document.getElementById("pkg-grid");
+    const countEl = document.getElementById("pkg-count");
+    const searchEl = document.getElementById("pkg-search");
+
+    let packages = [];
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderPackages(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const filtered = q
+        ? packages.filter(
+            (p) => p.name.toLowerCase().includes(q) || p.repo.toLowerCase().includes(q)
+          )
+        : packages;
+
+      countEl.textContent = `${filtered.length} of ${packages.length} packages`;
+
+      gridEl.innerHTML = filtered
+        .map(
+          (p) => `
+          <div class="pkg-card">
+            <div class="pkg-name"><code>${escapeHtml(p.name)}</code></div>
+            <div class="pkg-repo"><a href="https://github.com/${encodeURI(p.repo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.repo)}</a></div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    searchEl.addEventListener("input", (e) => renderPackages(e.target.value));
+
+    fetch("./packages.json")
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      })
+      .then((data) => {
+        packages = Array.isArray(data.packages) ? data.packages : [];
+        renderPackages(searchEl.value);
+      })
+      .catch(() => {
+        countEl.textContent = "Unable to load packages.json";
+        gridEl.innerHTML = "<p>Could not load package manifest.</p>";
+      });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const codeEl = btn.closest(".code-block")?.querySelector("code");
+        if (!codeEl) return;
+        try {
+          await copyText(codeEl.textContent.trim());
+          const prevLabel = btn.textContent;
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(() => {
+            btn.textContent = prevLabel;
+            btn.classList.remove("copied");
+          }, 1500);
+        } catch {
+          btn.textContent = "Failed";
+          setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 1500);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

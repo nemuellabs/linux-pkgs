@@ -1,0 +1,6 @@
+.vscode
+.venv
+.env
+public/apt
+public/rpm
+public/_redirects
