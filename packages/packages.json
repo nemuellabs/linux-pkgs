@@ -182,6 +182,16 @@
       "name": "concat",
       "repo": "jub0t/Concat",
       "allow_prerelease": false
+    },
+    {
+      "name": "herakleo",
+      "repo": "crstian19/herakleo",
+      "allow_prerelease": false
+    },
+    {
+      "name": "solidcraft",
+      "repo": "tangency-labs/solidcraft",
+      "allow_prerelease": false
     }
   ]
 }
