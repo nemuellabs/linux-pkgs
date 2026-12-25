@@ -192,6 +192,11 @@
       "name": "solidcraft",
       "repo": "tangency-labs/solidcraft",
       "allow_prerelease": false
+    },
+    {
+      "name": "boxcraft",
+      "repo": "storytold/boxcraft",
+      "allow_prerelease": true
     }
   ]
 }
